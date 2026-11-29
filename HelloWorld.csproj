@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net8.0</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
 		<NoWarn>0436;1073;8509</NoWarn>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<OutputPath>D:\DEV\ACE SERVER\ACHARD-TEST\MODS\$(AssemblyName)</OutputPath>
+		<OutputPath>$(MSBuildProjectDirectory)\bin\$(AssemblyName)\</OutputPath>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -13,28 +13,13 @@
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 	</PropertyGroup>
 
-	<!--Conditional check of a defined constant 'REALM' that lets you check for $(Realms)-->
-	<PropertyGroup>
-		<!--<DefineConstants>$(DefineConstants);REALM</DefineConstants>-->
-		<Realms>$(DefineConstants.Contains('REALM'))</Realms>
-	</PropertyGroup>
 	<!--ACE References-->
-	<PropertyGroup Condition="!$(Realms)">
-		<ACEPath>D:\DEV\ACE SERVER\ACE-CONTRIB\ACE-master\Source\ACE.Server\bin\x64\Debug\net8.0</ACEPath>
+	<PropertyGroup>
+		<ACEPath>C:\ACE\Server</ACEPath>
 	</PropertyGroup>
-	<ItemGroup Condition="!$(Realms)">
-		<PackageReference Include="ACEmulator.ACE.Shared" Version="1.*" />
-	</ItemGroup>
-	<!--Realms References-->
-	<PropertyGroup Condition="$(Realms)">
-		<ACEPath>D:\DEV\ACE SERVER\ACE-CONTRIB\ACE-master\Source\ACE.Server\bin\x64\Debug\net8.0\RealmServer</ACEPath>
-	</PropertyGroup>
-	<ItemGroup Condition="$(Realms)">
-		<PackageReference Include="ACRealms.ACE.Shared" Version="1.*" />
-	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" />
+		<PackageReference Include="Lib.Harmony" Version="2.4.3" ExcludeAssets="runtime" />
 	</ItemGroup>
 
 	<ItemGroup>

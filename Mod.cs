@@ -1,6 +1,24 @@
 namespace HelloWorld;
 
-public class Mod : BasicMod
+public class Mod : IHarmonyMod
 {
-    public Mod() : base() => Setup(nameof(HelloWorld), new PatchClass(this));
+    private const string HarmonyId = "HelloWorld";
+
+    private readonly Harmony harmony = new(HarmonyId);
+
+    public void Initialize()
+    {
+        PatchClass.LoadSettings(this.GetFolder());
+
+        harmony.PatchAll(typeof(Mod).Assembly);
+
+        ModManager.Log("HelloWorld started successfully!");
+    }
+
+    public void Dispose()
+    {
+        harmony.UnpatchAll(HarmonyId);
+
+        ModManager.Log("HelloWorld stopped!");
+    }
 }
