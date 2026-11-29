@@ -2,12 +2,23 @@
 
 This mod sends a "Hello World!" message to players when they log in.
 
+Version 1.1.0. Requires the .NET 10 SDK and a current ACE server built on .NET 10.
+
+## Changes in 1.1.0
+
+- Updated for current ACE: .NET 10 and Harmony 2.4.3
+- `ACE.Shared` is no longer needed; the mod uses ACE's built-in mod interface
+- Settings are loaded by the new `Settings.cs` when the mod starts
+- ACRealms support removed
+- Servers on .NET 8 need HelloWorld 1.0.0
+
 ## Project Structure
 
 - **HelloWorld.sln** - Solution file (open this in Visual Studio)
 - **HelloWorld.csproj** - Project file with all build configuration
 - **Mod.cs** - Main mod class entry point
 - **PatchClass.cs** - Harmony patches and mod logic
+- **Settings.cs** - Settings class, loading and saving
 - **GlobalUsings.cs** - Global using statements for ACE/Harmony
 - **Meta.json** - Mod metadata
 - **Settings.json** - Your mod settings (auto-generated at runtime)
@@ -22,7 +33,7 @@ The `.csproj` file contains these key paths:
 
 ```xml
 <!-- Where ACE DLL dependencies are located -->
-<ACEPath>D:\DEV\ACE SERVER\ACE-CONTRIB\ACE-master\Source\ACE.Server\bin\x64\Debug\net8.0</ACEPath>
+<ACEPath>D:\DEV\ACE SERVER\ACE-CONTRIB\ACE-master\Source\ACE.Server\bin\x64\Debug\net10.0</ACEPath>
 
 <!-- Where compiled DLLs are output -->
 <OutputPath>D:\DEV\ACE SERVER\ACHARD-TEST\MODS\$(AssemblyName)</OutputPath>
@@ -37,7 +48,7 @@ If your ACE DLLs are in a different location:
 3. Update the path to where your ACE assemblies are located:
 
 ```xml
-<PropertyGroup Condition="!$(Realms)">
+<PropertyGroup>
     <ACEPath>D:\YOUR\PATH\TO\ACE\DLL\FOLDER</ACEPath>
 </PropertyGroup>
 ```
@@ -60,31 +71,15 @@ The `$(AssemblyName)` variable will be replaced with your project's assembly nam
 - `D:\TEMP\Mods\$(AssemblyName)` → outputs to `D:\TEMP\Mods\HelloWorld\`
 - `C:\MyMods\$(AssemblyName)` → outputs to `C:\MyMods\HelloWorld\`
 
-### For ACRealms Projects
-
-If you're building for ACRealms instead of ACEmulator, the paths are set separately:
-
-1. Uncomment this line in `.csproj`:
-```xml
-<DefineConstants>$(DefineConstants);REALM</DefineConstants>
-```
-
-2. Update the Realms-specific ACE path:
-```xml
-<PropertyGroup Condition="$(Realms)">
-    <ACEPath>D:\YOUR\PATH\TO\REALMSERVER\DLL\FOLDER</ACEPath>
-</PropertyGroup>
-```
-
 ## Adding Your Own Code
 
 1. Open `PatchClass.cs` and add your Harmony patches and commands
-2. Update `Meta.json` with your mod details
+2. Update `Meta.json` with your mod details. Set `RegisterCommands` to `true` if you add commands
 3. Build and the DLL will be ready in `D:\DEV\ACE SERVER\ACHARD-TEST\MODS\{ModName}\`
 
 ## What This Mod Does
 
-This mod intercepts the `Player.PlayerEnterWorld()` method and sends a "Hello World!" message to the player as a private message when they log in.
+This mod intercepts the `Player.PlayerEnterWorld()` method and sends a "Hello World!" system message to the player when they log in.
 
 ## How It Works
 
@@ -99,7 +94,7 @@ public static void OnPlayerEnterWorld(Player __instance)
 }
 ```
 
-When a player logs in, they receive a PM saying "Hello World!".
+When a player logs in, they see a "Hello World!" system message that only they receive.
 
 ## Extending This Mod
 
@@ -112,4 +107,4 @@ To customize the message or add more functionality:
 ## References
 
 - **Harmony Documentation**: https://harmony.pardeike.net/
-- **ACE.Shared Helpers**: Check the ACE-master repo for extension methods
+- **ACE Server**: https://github.com/ACEmulator/ACE
