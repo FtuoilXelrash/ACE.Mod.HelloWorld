@@ -2,7 +2,7 @@
 
 This mod sends a "Hello World!" message to players when they log in.
 
-Version 1.1.1. Requires the .NET 10 SDK and a current ACE server built on .NET 10.
+Version 1.1.2. Requires the .NET 10 SDK and a current ACE server built on .NET 10.
 
 ## Changes in 1.1.1
 

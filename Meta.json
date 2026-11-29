@@ -2,7 +2,7 @@
   "Name": "HelloWorld",
   "Author": "",
   "Description": "HelloWorld mod - sends a greeting to players on login",
-  "Version": "1.1.1",
+  "Version": "1.1.2",
   "Enabled": true,
   "HotReload": true,
   "RegisterCommands": false,
