@@ -2,7 +2,11 @@
 
 This mod sends a "Hello World!" message to players when they log in.
 
-Version 1.1.0. Requires the .NET 10 SDK and a current ACE server built on .NET 10.
+Version 1.1.1. Requires the .NET 10 SDK and a current ACE server built on .NET 10.
+
+## Changes in 1.1.1
+
+- Build paths are set in your own `HelloWorld.csproj.user` file
 
 ## Changes in 1.1.0
 
@@ -25,57 +29,29 @@ Version 1.1.0. Requires the .NET 10 SDK and a current ACE server built on .NET 1
 
 ## Configuring Build and Dependency Paths
 
-The project is configured for a specific directory structure. If your paths differ, you'll need to update the `.csproj` file.
-
-### Current Configuration
-
-The `.csproj` file contains these key paths:
+Set your own paths in a file named `HelloWorld.csproj.user`, next to `HelloWorld.csproj`. The file is yours alone: `.gitignore` should list `*.user` so it is never published.
 
 ```xml
-<!-- Where ACE DLL dependencies are located -->
-<ACEPath>D:\DEV\ACE SERVER\ACE-CONTRIB\ACE-master\Source\ACE.Server\bin\x64\Debug\net10.0</ACEPath>
-
-<!-- Where compiled DLLs are output -->
-<OutputPath>D:\DEV\ACE SERVER\ACHARD-TEST\MODS\$(AssemblyName)</OutputPath>
+<Project>
+    <PropertyGroup>
+        <ACEPath>C:\YOUR\PATH\TO\ACE\DLL\FOLDER</ACEPath>
+        <OutputPath>C:\YOUR\MOD\OUTPUT\PATH\$(AssemblyName)</OutputPath>
+    </PropertyGroup>
+</Project>
 ```
 
-### Changing the Dependency Path (ACE DLLs)
+| Path | Meaning | Default without the file |
+|---|---|---|
+| `ACEPath` | Folder holding the ACE server DLL files | `C:\ACE\Server` |
+| `OutputPath` | Where the compiled mod is written | `bin\HelloWorld\` in the project folder |
 
-If your ACE DLLs are in a different location:
-
-1. Open `HelloWorld.csproj` in a text editor
-2. Find the `<PropertyGroup>` section with `<ACEPath>`
-3. Update the path to where your ACE assemblies are located:
-
-```xml
-<PropertyGroup>
-    <ACEPath>D:\YOUR\PATH\TO\ACE\DLL\FOLDER</ACEPath>
-</PropertyGroup>
-```
-
-### Changing the Build Output Path
-
-If you want compiled DLLs to go to a different folder:
-
-1. Open `HelloWorld.csproj` in a text editor
-2. Find the `<PropertyGroup>` section with `<OutputPath>`
-3. Change it to your desired output location:
-
-```xml
-<OutputPath>D:\YOUR\MOD\OUTPUT\PATH\$(AssemblyName)</OutputPath>
-```
-
-The `$(AssemblyName)` variable will be replaced with your project's assembly name (usually the `.csproj` filename without extension).
-
-**For example:**
-- `D:\TEMP\Mods\$(AssemblyName)` → outputs to `D:\TEMP\Mods\HelloWorld\`
-- `C:\MyMods\$(AssemblyName)` → outputs to `C:\MyMods\HelloWorld\`
+The `$(AssemblyName)` variable is replaced with your project's assembly name (usually the `.csproj` filename without extension).
 
 ## Adding Your Own Code
 
 1. Open `PatchClass.cs` and add your Harmony patches and commands
 2. Update `Meta.json` with your mod details. Set `RegisterCommands` to `true` if you add commands
-3. Build and the DLL will be ready in `D:\DEV\ACE SERVER\ACHARD-TEST\MODS\{ModName}\`
+3. Build and the DLL will be ready in your output folder
 
 ## What This Mod Does
 
